@@ -15,8 +15,8 @@ Use it for startup discovery, competitor watch, lead generation, investment sour
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [TinyLaunch Product API](#tinylaunch-product-api) | `/v2/tinylaunch/product` | 1 | Fetch one TinyLaunch launch, including description, maker, website, screenshots, and comments. |
-| [TinyLaunch Search API](#tinylaunch-search-api) | `/v2/tinylaunch/search` | 1 | List TinyLaunch launches for the current period, a past week, or a keyword. |
+| [TinyLaunch Product API](#tinylaunch-product-api) | `/v2/tinylaunch/product` | 100 | Fetch one TinyLaunch launch, including description, maker, website, screenshots, and comments. |
+| [TinyLaunch Search API](#tinylaunch-search-api) | `/v2/tinylaunch/search` | 100 | List TinyLaunch launches for the current period, a past week, or a keyword. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Fetch one TinyLaunch launch, including description, maker, website, screenshots, and comments.
 
-`GET | POST https://api.piloterr.com/v2/tinylaunch/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/tinylaunch/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -201,7 +201,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List TinyLaunch launches for the current period, a past week, or a keyword.
 
-`GET | POST https://api.piloterr.com/v2/tinylaunch/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/tinylaunch/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -390,7 +390,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/tinylaunch/product` **1**, `/v2/tinylaunch/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/tinylaunch/product` **100**, `/v2/tinylaunch/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the TinyLaunch API return?
 
