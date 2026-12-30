@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="TinyLaunch Scraper API by Piloterr – scrape TinyLaunch data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tinylaunch-scraper"><img src="images/banner.png" alt="TinyLaunch Scraper API by Piloterr – scrape TinyLaunch data as JSON" width="100%"></a>
 </p>
 
 # TinyLaunch Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=tinylaunch-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr TinyLaunch Scraper API** lets you extract public data from TinyLaunch as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **TinyLaunch Product API** — Fetch one TinyLaunch launch, including description, maker, website, screenshots, and comments.
-- **TinyLaunch Search API** — List TinyLaunch launches for the current period, a past week, or a keyword.
+- **TinyLaunch Product API** — Fetch one TinyLaunch launch with its tagline, description, maker, category, website, upvotes, screenshots and comments as JSON.
+- **TinyLaunch Search API** — List TinyLaunch product launches by keyword, for the current period, or for a past week, with upvotes and rank.
 
 Use it for startup discovery, competitor watch, lead generation, investment sourcing or market research on new products and tools.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [TinyLaunch Product API](#tinylaunch-product-api) | `/v2/tinylaunch/product` | 100 | Fetch one TinyLaunch launch, including description, maker, website, screenshots, and comments. |
-| [TinyLaunch Search API](#tinylaunch-search-api) | `/v2/tinylaunch/search` | 100 | List TinyLaunch launches for the current period, a past week, or a keyword. |
+| [TinyLaunch Product API](#tinylaunch-product-api) | `/v2/tinylaunch/product` | 100 | Fetch one TinyLaunch launch with its tagline, description, maker, category, website, upvotes, screenshots and comments as JSON. |
+| [TinyLaunch Search API](#tinylaunch-search-api) | `/v2/tinylaunch/search` | 100 | List TinyLaunch product launches by keyword, for the current period, or for a past week, with upvotes and rank. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for startup discovery, competitor watch, lead generation, investment sour
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=tinylaunch-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## TinyLaunch Product API
 
-Fetch one TinyLaunch launch, including description, maker, website, screenshots, and comments.
+Fetch one TinyLaunch launch with its tagline, description, maker, category, website, upvotes, screenshots and comments as JSON.
 
 `GET | POST https://api.piloterr.com/v2/tinylaunch/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Fetch one TinyLaunch launch, including description, maker, website, screenshots,
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | A TinyLaunch launch URL or id-slug. |
+| `query` | string | ✅ | A TinyLaunch launch URL, /launch/ path or id-slug. |
 
 ### Python example
 
@@ -144,7 +144,7 @@ Example response from the API reference, abridged — real values depend on the 
   "logo": "https://resources.tinylaunch.com/logos/eceafe228d670bb001adcbb3ddc90dc3.png",
   "name": "Demoly",
   "slug": "35667-demoly",
-  "image": "https://www.tinylaunch.com/og/launch/35667-114f0e6b18.png",
+  "image": "https://www.tinylaunch.com/og/launch/35667-7fc7dc78bc.png",
   "maker": "Xavier",
   "images": [
     "https://resources.tinylaunch.com/launch-images/88ea6ab4d393d2679c816213a9010411.jpg",
@@ -174,32 +174,32 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | integer |  |
-| `url` | string |  |
-| `logo` | string |  |
-| `name` | string |  |
-| `slug` | string |  |
-| `image` | string |  |
-| `maker` | string |  |
-| `images` | string[] |  |
-| `tagline` | string |  |
-| `upvotes` | integer |  |
-| `website` | string |  |
-| `category` | string |  |
-| `comments[]` | object[] |  |
+| `id` | integer | Launch id. |
+| `url` | string | Launch page on TinyLaunch. |
+| `logo` | string | Logo image URL. |
+| `name` | string | Product name. |
+| `slug` | string | Id-slug of the launch. |
+| `image` | string | Social preview image URL. |
+| `maker` | string | Maker name as shown on the page. |
+| `images` | string[] | Screenshot URLs. |
+| `tagline` | string | Short pitch. |
+| `upvotes` | integer | Number of upvotes. |
+| `website` | string | Product website, without tracking parameters. |
+| `category` | string | Category name. |
+| `comments[]` | object[] | Comments with name, handle and body. |
 | `comments[].body` | string |  |
 | `comments[].name` | string |  |
 | `comments[].handle` | string |  |
-| `position` | integer |  |
-| `placement` | string |  |
-| `description` | string |  |
-| `voting_open` | boolean |  |
-| `category_url` | string |  |
-| `comment_count` | integer |  |
+| `position` | integer | Always 1 on this endpoint. |
+| `placement` | string | Ranking badge, or null. |
+| `description` | string | About text of the launch. |
+| `voting_open` | boolean | Whether votes are still accepted. |
+| `category_url` | string | Category page URL. |
+| `comment_count` | integer | Number of comments shown by the page. |
 
 ## TinyLaunch Search API
 
-List TinyLaunch launches for the current period, a past week, or a keyword.
+List TinyLaunch product launches by keyword, for the current period, or for a past week, with upvotes and rank.
 
 `GET | POST https://api.piloterr.com/v2/tinylaunch/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -207,7 +207,7 @@ List TinyLaunch launches for the current period, a past week, or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | A TinyLaunch homepage, a week archive URL, or a keyword. |
+| `query` | string | ✅ | A keyword, a TinyLaunch search URL, the homepage URL, or a week archive URL. |
 
 ### Python example
 
@@ -220,7 +220,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/tinylaunch/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://tinylaunch.com/",
+        "query": "ai",
     },
     timeout=120,
 )
@@ -255,13 +255,13 @@ type TinylaunchSearch = {
     next?: unknown;
     page?: number;
     per_page?: number;
-    total_pages?: unknown;
+    total_pages?: number;
     total_results?: number;
   };
 };
 
 const params = new URLSearchParams({
-  "query": "https://tinylaunch.com/",
+  "query": "ai",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/tinylaunch/search?${params}`, {
@@ -282,7 +282,7 @@ POST https://api.piloterr.com/v2/tinylaunch/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://tinylaunch.com/"}
+{"query": "ai"}
 ```
 </details>
 
@@ -294,6 +294,23 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
+      "id": 30708,
+      "url": "https://tinylaunch.com/launch/30708-pairin",
+      "logo": "https://resources.tinylaunch.com/logos/12ab7f1b83f93810c996553fe3a6c1fa.png",
+      "name": "Pairin",
+      "slug": "30708-pairin",
+      "maker": "Jovica",
+      "tagline": "Find a steady coding partner and keep learning together",
+      "upvotes": 46,
+      "website": "https://pairin.dev/",
+      "category": "Education & Learning",
+      "position": 1,
+      "placement": "1st Place",
+      "voting_open": true,
+      "category_url": null,
+      "comment_count": 4
+    },
+    {
       "id": 29936,
       "url": "https://tinylaunch.com/launch/29936-repolve",
       "logo": "https://resources.tinylaunch.com/logos/9daa256e423df96d53e20553ea2b4a92.webp",
@@ -301,22 +318,22 @@ Example response from the API reference, abridged — real values depend on the 
       "slug": "29936-repolve",
       "maker": "Nima",
       "tagline": "Personalized gym programs that adapt to your performance",
-      "upvotes": 40,
+      "upvotes": 45,
       "website": "https://repolve.com/",
       "category": "Health & Wellness",
-      "position": 1,
-      "placement": "1st Place",
+      "position": 2,
+      "placement": "2nd Place",
       "voting_open": true,
       "category_url": null,
-      "comment_count": 0
+      "comment_count": 1
     }
   ],
   "pagination": {
     "next": null,
     "page": 1,
-    "per_page": 18,
-    "total_pages": null,
-    "total_results": 1029
+    "per_page": 1025,
+    "total_pages": 1,
+    "total_results": 1025
   }
 }
 ```
@@ -325,7 +342,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Launch cards: id, name, slug, url, tagline, logo, website, maker, category, category_url, upvotes, comment_count, placement, voting_open and position. |
 | `results[].id` | integer |  |
 | `results[].url` | string |  |
 | `results[].logo` | string |  |
@@ -341,11 +358,11 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].voting_open` | boolean |  |
 | `results[].category_url` | null |  |
 | `results[].comment_count` | integer |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
-| `pagination.total_pages` | null |  |
+| `pagination.total_pages` | integer |  |
 | `pagination.total_results` | integer |  |
 
 ## Code examples in other languages
@@ -375,7 +392,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — TinyLaunch plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — TinyLaunch plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=tinylaunch-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -391,7 +408,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/tinylaunch/product` **100**, `/v2/tinylaunch/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/tinylaunch/product` **100**, `/v2/tinylaunch/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=tinylaunch-scraper) for plans.
 
 ### What data does the TinyLaunch API return?
 
@@ -430,20 +447,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=tinylaunch-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=tinylaunch-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tinylaunch-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tinylaunch-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>TinyLaunch is a trademark of its respective owner. This repository is not affiliated with or endorsed by TinyLaunch. Examples are released under the MIT license.</sub>
